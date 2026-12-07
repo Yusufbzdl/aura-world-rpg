@@ -1,0 +1,152 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/market_leaderboard_ui.gd" id="1_market"]
+
+[node name="MarketLeaderboardUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_market")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.05, 0.1, 0.88)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(960, 560)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="CenterContainer/PanelContainer/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "KÜRESEL SIRALAMA & DÜNYA PAZARI"
+
+[node name="CloseBtn" type="Button" parent="CenterContainer/PanelContainer/Margin/VBox/Header"]
+layout_mode = 2
+text = "Kapat"
+
+[node name="Columns" type="HBoxContainer" parent="CenterContainer/PanelContainer/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="LeftLeaderboard" type="PanelContainer" parent="CenterContainer/PanelContainer/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/Margin/VBox/Columns/LeftLeaderboard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LbTitle" type="Label" parent="CenterContainer/PanelContainer/Margin/VBox/Columns/LeftLeaderboard/VBox"]
+layout_mode = 2
+text = "KÜRESEL SAVAŞ GÜCÜ (CP) SIRALAMASI"
+
+[node name="CategorySelect" type="OptionButton" parent="CenterContainer/PanelContainer/Margin/VBox/Columns/LeftLeaderboard/VBox"]
+layout_mode = 2
+item_count = 4
+selected = 0
+popup/item_0/text = "Toplam Savaş Gücü (CP)"
+popup/item_0/id = 0
+popup/item_1/text = "Seviye & Zindan Katı"
+popup/item_1/id = 1
+popup/item_2/text = "Haftalık Zindan Hız Rekoru"
+popup/item_2/id = 2
+popup/item_3/text = "Yoldaş Bağ Puanı"
+popup/item_3/id = 3
+
+[node name="LbScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/Margin/VBox/Columns/LeftLeaderboard/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeaderboardList" type="VBoxContainer" parent="CenterContainer/PanelContainer/Margin/VBox/Columns/LeftLeaderboard/VBox/LbScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="RightMarket" type="PanelContainer" parent="CenterContainer/PanelContainer/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/Margin/VBox/Columns/RightMarket"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MarketTitle" type="Label" parent="CenterContainer/PanelContainer/Margin/VBox/Columns/RightMarket/VBox"]
+layout_mode = 2
+text = "DÜNYA PAZARI (OYUNCULAR ARASI)"
+
+[node name="MarketSearchInput" type="LineEdit" parent="CenterContainer/PanelContainer/Margin/VBox/Columns/RightMarket/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Eşya ara..."
+
+[node name="FilterRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/Margin/VBox/Columns/RightMarket/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BtnAll" type="Button" parent="CenterContainer/PanelContainer/Margin/VBox/Columns/RightMarket/VBox/FilterRow"]
+layout_mode = 2
+text = "Tümü"
+
+[node name="BtnWeapon" type="Button" parent="CenterContainer/PanelContainer/Margin/VBox/Columns/RightMarket/VBox/FilterRow"]
+layout_mode = 2
+text = "Weapon"
+
+[node name="BtnPotions" type="Button" parent="CenterContainer/PanelContainer/Margin/VBox/Columns/RightMarket/VBox/FilterRow"]
+layout_mode = 2
+text = "Potions"
+
+[node name="BtnAccessories" type="Button" parent="CenterContainer/PanelContainer/Margin/VBox/Columns/RightMarket/VBox/FilterRow"]
+layout_mode = 2
+text = "Accessories"
+
+[node name="MarketScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/Margin/VBox/Columns/RightMarket/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarketList" type="VBoxContainer" parent="CenterContainer/PanelContainer/Margin/VBox/Columns/RightMarket/VBox/MarketScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="MarketStatusLabel" type="Label" parent="CenterContainer/PanelContainer/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Dünya Pazarı hazır."
+
+[connection signal="pressed" from="CenterContainer/PanelContainer/Margin/VBox/Header/CloseBtn" to="." method="_on_close_pressed"]
+[connection signal="item_selected" from="CenterContainer/PanelContainer/Margin/VBox/Columns/LeftLeaderboard/VBox/CategorySelect" to="." method="_on_category_selected"]
+[connection signal="text_changed" from="CenterContainer/PanelContainer/Margin/VBox/Columns/RightMarket/VBox/MarketSearchInput" to="." method="_on_search_changed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/Margin/VBox/Columns/RightMarket/VBox/FilterRow/BtnAll" to="." method="_on_filter_selected" binds= ["All"]]
+[connection signal="pressed" from="CenterContainer/PanelContainer/Margin/VBox/Columns/RightMarket/VBox/FilterRow/BtnWeapon" to="." method="_on_filter_selected" binds= ["Weapon"]]
+[connection signal="pressed" from="CenterContainer/PanelContainer/Margin/VBox/Columns/RightMarket/VBox/FilterRow/BtnPotions" to="." method="_on_filter_selected" binds= ["Potions"]]
+[connection signal="pressed" from="CenterContainer/PanelContainer/Margin/VBox/Columns/RightMarket/VBox/FilterRow/BtnAccessories" to="." method="_on_filter_selected" binds= ["Accessories"]]

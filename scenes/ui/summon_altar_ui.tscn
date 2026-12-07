@@ -1,0 +1,150 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/summon_altar_ui.gd" id="1_altar"]
+
+[node name="SummonAltarUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_altar")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.04, 0.09, 0.86)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(820, 520)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="CenterContainer/PanelContainer/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SINIF SEÇİMİ & ÇAĞRI SUNAĞI"
+
+[node name="AltarCurrencyLabel" type="Label" parent="CenterContainer/PanelContainer/Margin/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Elmas: 1050 | Altın: 1250"
+
+[node name="CloseBtn" type="Button" parent="CenterContainer/PanelContainer/Margin/VBox/Header"]
+layout_mode = 2
+text = "Kapat"
+
+[node name="ActiveClassLabel" type="Label" parent="CenterContainer/PanelContainer/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Aktif Sınıf: Savaşçı (Temel)"
+
+[node name="CardsRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CardWarrior" type="PanelContainer" parent="CenterContainer/PanelContainer/Margin/VBox/CardsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/Margin/VBox/CardsRow/CardWarrior"]
+layout_mode = 2
+text = "Savaşçı\n(Temel %76)"
+horizontal_alignment = 1
+
+[node name="CardMage" type="PanelContainer" parent="CenterContainer/PanelContainer/Margin/VBox/CardsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/Margin/VBox/CardsRow/CardMage"]
+layout_mode = 2
+text = "Büyücü\n(Temel %76)"
+horizontal_alignment = 1
+
+[node name="CardRunesmith" type="PanelContainer" parent="CenterContainer/PanelContainer/Margin/VBox/CardsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/Margin/VBox/CardsRow/CardRunesmith"]
+layout_mode = 2
+text = "Rün Demircisi\n(Nadir %18)"
+horizontal_alignment = 1
+
+[node name="CardTimeKeeper" type="PanelContainer" parent="CenterContainer/PanelContainer/Margin/VBox/CardsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/Margin/VBox/CardsRow/CardTimeKeeper"]
+layout_mode = 2
+text = "Zaman Bekçisi\n(Destansı %5)"
+horizontal_alignment = 1
+
+[node name="CardStarArchitect" type="PanelContainer" parent="CenterContainer/PanelContainer/Margin/VBox/CardsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/Margin/VBox/CardsRow/CardStarArchitect"]
+layout_mode = 2
+text = "Yıldız Mimarı\n(Mistik %1)"
+horizontal_alignment = 1
+
+[node name="SummonResultsLog" type="RichTextLabel" parent="CenterContainer/PanelContainer/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[b]Sunağı Uyandır, Kaderini Çağır![/b]\n"
+
+[node name="RatesPanel" type="PanelContainer" parent="CenterContainer/PanelContainer/Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="RatesLabel" type="Label" parent="CenterContainer/PanelContainer/Margin/VBox/RatesPanel"]
+layout_mode = 2
+text = "Oranlar — Temel: %76 | Nadir: %18 | Destansı: %5 | Mistik: %1 (Yıldız Mimarı / Hiçlik Hükümdarı)"
+horizontal_alignment = 1
+
+[node name="ActionRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RatesBtn" type="Button" parent="CenterContainer/PanelContainer/Margin/VBox/ActionRow"]
+layout_mode = 2
+text = "Oranlar (Rates)"
+
+[node name="Summon1xBtn" type="Button" parent="CenterContainer/PanelContainer/Margin/VBox/ActionRow"]
+layout_mode = 2
+text = "Tekli Çağrı (100 Altın)"
+
+[node name="Summon10xBtn" type="Button" parent="CenterContainer/PanelContainer/Margin/VBox/ActionRow"]
+layout_mode = 2
+text = "10'lu Çağrı (1000 Elmas)"
+
+[connection signal="pressed" from="CenterContainer/PanelContainer/Margin/VBox/Header/CloseBtn" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/Margin/VBox/ActionRow/RatesBtn" to="." method="_on_rates_button_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/Margin/VBox/ActionRow/Summon1xBtn" to="." method="_on_summon_1x_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/Margin/VBox/ActionRow/Summon10xBtn" to="." method="_on_summon_10x_pressed"]

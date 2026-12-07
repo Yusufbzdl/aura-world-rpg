@@ -1,0 +1,21 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+export_presets.cfg
+*.translation
+
+# Mono / C#
+.mono/
+data_*/
+mono_crash.*.json
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+.vscode/
+.idea/
+
+# Unused oversized model (>100MB GitHub limit)
+assets/models/fir_tree_01/

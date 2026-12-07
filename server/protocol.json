@@ -1,0 +1,14 @@
+{
+  "protocol_version": "1.0.0",
+  "transport": "ENet / WebSocket",
+  "default_port": 7777,
+  "max_coop_party_size": 4,
+  "channels": ["Global", "Sistem", "Bölge", "Parti/Zindan", "Ticaret"],
+  "message_types": {
+    "AUTH_AURA_EGG": ["account_id", "auth_token"],
+    "COMPANION_SYNC": ["companion_id", "grade", "element", "stats"],
+    "PARTY_JOIN": ["party_code", "player_name"],
+    "COMBAT_COMBO": ["player_id", "support_tag", "companion_element"],
+    "MARKET_LIST": ["item_id", "currency", "price"]
+  }
+}
