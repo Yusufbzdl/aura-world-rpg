@@ -37,7 +37,8 @@ func _process(_delta: float) -> void:
 		2: target = Vector3(22.0, 0, -38.0)  # Fısıltı Mağarası Portalı
 		3: target = Vector3(14.0, 0, -16.0)  # Simyacı Elara
 		4: target = Vector3(0.0, 0, 0.0)     # Merkez Sunak
-		5: target = Vector3(0.0, 0, -48.0)   # Aura Kalesi Kulesi
+		5: target = Vector3(0.0, 0, -43.5)   # Gökyüzü Mührü Kristali
+		6: target = Vector3(0.0, 0, -95.0)   # Kuzey Elit Bölgesi
 
 	var flat_target := Vector3(target.x, global_position.y, target.z)
 	if global_position.distance_to(flat_target) > 1.5:

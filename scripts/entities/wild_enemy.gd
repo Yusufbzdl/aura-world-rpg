@@ -236,6 +236,7 @@ func take_damage(amount: int, is_combo: bool = false) -> void:
 		GameState.extract_essence(essence_type, 1)
 		if is_elite:
 			GameState.add_spare_egg("Elit Aura Yumurtası", AuraEggData.AuraElement.MUTATION_CRIMSON)
+			GameState.complete_quest_chapter(6)
 		GameState.grant_xp(xp_rew)
 		NetworkManager.send_chat_message("Sistem", "%s yenildi! (+%d XP, +%d Altın, +1 %s)" % [enemy_name, xp_rew, gold_rew, essence_type])
 		queue_free()

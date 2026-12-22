@@ -47,6 +47,10 @@ text = "Harita [M]"
 layout_mode = 2
 text = "Yumurta [K]"
 
+[node name="StoryBtn" type="Button" parent="TopBar/HBox"]
+layout_mode = 2
+text = "Hikâye [J]"
+
 [node name="DungeonToggleBtn" type="Button" parent="TopBar/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -192,6 +196,7 @@ text = "[4] Savaş Narası"
 [connection signal="pressed" from="TopBar/HBox/CraftBtn" to="." method="_on_open_crafting_pressed"]
 [connection signal="pressed" from="TopBar/HBox/MapBtn" to="." method="_on_open_map_pressed"]
 [connection signal="pressed" from="TopBar/HBox/EggBtn" to="." method="_on_open_egg_pressed"]
+[connection signal="pressed" from="TopBar/HBox/StoryBtn" to="." method="_on_open_story_pressed"]
 [connection signal="pressed" from="TopBar/HBox/DungeonToggleBtn" to="." method="_on_dungeon_toggle_pressed"]
 [connection signal="pressed" from="ChatPanel/VBoxContainer/ChannelsRow/ChGlobal" to="." method="_on_channel_selected" binds= ["Global"]]
 [connection signal="pressed" from="ChatPanel/VBoxContainer/ChannelsRow/ChSystem" to="." method="_on_channel_selected" binds= ["Sistem"]]

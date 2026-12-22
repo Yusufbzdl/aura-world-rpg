@@ -8,6 +8,7 @@ const INVENTORY_UI_SCENE := preload("res://scenes/ui/inventory_ui.tscn")
 const CRAFTING_UI_SCENE := preload("res://scenes/ui/crafting_ui.tscn")
 const MAP_UI_SCENE := preload("res://scenes/ui/world_map_ui.tscn")
 const EGG_UI_SCENE := preload("res://scenes/ui/egg_synthesis_ui.tscn")
+const STORY_UI_SCENE := preload("res://scenes/ui/story_journal_ui.tscn")
 
 @onready var top_info_label: Label = %TopInfoLabel
 @onready var hp_bar: ProgressBar = %PlayerHPBar
@@ -27,6 +28,7 @@ var inventory_ui: Control
 var crafting_ui: Control
 var map_ui: Control
 var egg_ui: Control
+var story_ui: Control
 var current_chat_channel: String = "Global"
 
 
@@ -129,6 +131,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				_on_open_map_pressed()
 			KEY_K:
 				_on_open_egg_pressed()
+			KEY_J:
+				_on_open_story_pressed()
 
 
 func _on_player_stats_changed(hp: float, max_hp: float, stamina: float, max_stamina: float) -> void:
@@ -206,7 +210,7 @@ func _on_channel_selected(channel_name: String) -> void:
 
 
 func has_open_modal() -> bool:
-	for modal in [summon_ui, market_ui, inventory_ui, crafting_ui, map_ui, egg_ui]:
+	for modal in [summon_ui, market_ui, inventory_ui, crafting_ui, map_ui, egg_ui, story_ui]:
 		if modal and modal.visible:
 			return true
 	return false
@@ -218,7 +222,7 @@ func close_all_modals() -> void:
 
 
 func _hide_all_modals(except: Control = null) -> void:
-	for modal in [summon_ui, market_ui, inventory_ui, crafting_ui, map_ui, egg_ui]:
+	for modal in [summon_ui, market_ui, inventory_ui, crafting_ui, map_ui, egg_ui, story_ui]:
 		if modal and modal != except:
 			modal.hide()
 
@@ -269,6 +273,10 @@ func _on_open_map_pressed() -> void:
 
 func _on_open_egg_pressed() -> void:
 	egg_ui = _toggle_modal(egg_ui, EGG_UI_SCENE)
+
+
+func _on_open_story_pressed() -> void:
+	story_ui = _toggle_modal(story_ui, STORY_UI_SCENE)
 
 
 func _on_dungeon_toggle_pressed() -> void:

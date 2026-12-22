@@ -59,7 +59,12 @@ func _ready() -> void:
 	_init_materials()
 	_build_village_center()
 	_build_aura_citadel_landmark()
+	_spawn_sky_seal_shrine()
 	_update_chunks(true)
+
+	if not GameState.story_intro_shown:
+		GameState.story_intro_shown = true
+		NetworkManager.send_chat_message("Hikâye", "AURA ÇEKİRDEĞİNİN UYANIŞI: Gökyüzü Mührü çatladı! [J] ile Hikâye Günlüğü'nü açabilir, sarı oku takip ederek Bölüm 1 için Demirci Usta'ya gidebilirsin.")
 
 
 func _on_player_support_skill_cast(_slot: int, support_tag: String) -> void:
@@ -433,6 +438,43 @@ func _build_aura_citadel_landmark() -> void:
 		_add_cylinder(citadel, Vector3(sx, 15.8, -2.5), 0.0, 2.4, 3.0, _mat_roof, false)
 
 
+func _spawn_sky_seal_shrine() -> void:
+	var shrine := Node3D.new()
+	shrine.position = Vector3(0, 0.2, -43.5)
+	world_props.add_child(shrine)
+
+	_add_cylinder(shrine, Vector3(0, 0.35, 0), 2.4, 2.8, 0.7, _mat_stone_dark, true)
+	var crystal := _add_box(shrine, Vector3(0, 2.2, 0), Vector3(0.95, 2.2, 0.95), _mat_crystal, false, Vector3(18, 45, 18))
+	var lbl := Label3D.new()
+	lbl.text = "GÖKYÜZÜ MÜHRÜ KRİSTALİ\n[Bölüm 5]"
+	lbl.position = Vector3(0, 4.1, 0)
+	lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	lbl.font_size = 38
+	lbl.outline_size = 6
+	lbl.modulate = Color(0.38, 0.88, 1.0)
+	shrine.add_child(lbl)
+
+	var area := Area3D.new()
+	var col := CollisionShape3D.new()
+	var sph := SphereShape3D.new()
+	sph.radius = 3.2
+	col.shape = sph
+	area.add_child(col)
+	shrine.add_child(area)
+	area.body_entered.connect(func(body: Node3D):
+		if not (body is PlayerController):
+			return
+		if GameState.complete_quest_chapter(5):
+			SkillVFX.spawn_shockwave_ring(self, shrine.global_position + Vector3(0, 0.4, 0), 6.0, Color(0.35, 0.88, 1.0))
+			SkillVFX.spawn_skill_particles(self, crystal.global_position, "water_vortex", 48)
+			NetworkManager.send_chat_message("Hikâye", "GÖKYÜZÜ MÜHRÜ KIRILDI! B+ Uçuş/Binek kilidi açıldı ve 'Gökyüzü Fatihi' unvanı kazanıldı!")
+		else:
+			var q := GameState.get_current_active_quest()
+			if q and q.chapter < 5:
+				NetworkManager.send_chat_message("Hikâye", "Gökyüzü Mührü henüz uyanmadı. Önce %s görevini tamamla." % q.title)
+	)
+
+
 func _is_too_close(pos: Vector2, existing: Array[Vector2], min_dist: float) -> bool:
 	for p in existing:
 		if p.distance_to(pos) < min_dist:
@@ -654,21 +696,30 @@ func _spawn_scenario_npcs() -> void:
 	var npcs := [
 		{
 			"name": "Demirci Usta",
-			"role": "Bölüm 1 • Zanaat",
-			"line": "Hoş geldin stratejist! İlk destek silahın ve yoldaş tılsımın örste hazır.",
+			"role": "Bölüm 1 • Kül ve Örs",
+			"line": "Hoş geldin Aura Muhafızı! İlk destek kılıcın ve yoldaş uyum tılsımın örste hazır.",
 			"model": "res://assets/models/kaykit/characters/Barbarian.glb",
 			"pos": Vector3(-12.5, 0.2, -16.5),
 			"ch": 1,
-			"rot": 25.0
+			"rot": 25.0,
+			"cd": {
+				2: "Silahın hazır! Şimdi Zindan Rehberi Lyra'nın gösterdiği Fısıltı Mağarası'na git.",
+				999: "Kıtanın en güçlü silahları senin elinde, Aura Efsanesi!"
+			}
 		},
 		{
 			"name": "Simyacı Elara",
-			"role": "Bölüm 3 • Simya",
+			"role": "Bölüm 3 • Ay Kristali",
 			"line": "Rün vadilerinden 10 Ay Kristali toplayıp [C] Zanaat tezgahında Büyüme İksiri üret.",
 			"model": "res://assets/models/kaykit/characters/Mage.glb",
 			"pos": Vector3(14.0, 0.2, -16.0),
 			"ch": 0,
-			"rot": -20.0
+			"rot": -20.0,
+			"cd": {
+				1: "Önce Demirci Usta'dan ilk ekipmanını al, sonra simya tariflerimi paylaşacağım.",
+				3: "Bölüm 3 zamanı! Rün vadilerinden 10 Ay Kristali topla ve [C] Zanaat ekranında Büyüme İksiri damıt!",
+				999: "İksirlerin Aura Yumurtası ile mükemmel uyum içinde!"
+			}
 		},
 		{
 			"name": "Tüccar Kaan",
@@ -677,7 +728,10 @@ func _spawn_scenario_npcs() -> void:
 			"model": "res://assets/characters/RPM_Human.glb",
 			"pos": Vector3(-5.0, 0.05, 3.0),
 			"ch": 0,
-			"rot": 45.0
+			"rot": 45.0,
+			"cd": {
+				999: "Aura Efsanesi meydanımızda! Pazar her zaman emrinde."
+			}
 		},
 		{
 			"name": "Zindan Rehberi Lyra",
@@ -686,23 +740,47 @@ func _spawn_scenario_npcs() -> void:
 			"model": "res://assets/models/kaykit/characters/Rogue_Hooded.glb",
 			"pos": Vector3(4.5, 0.05, -14.0),
 			"ch": 0,
-			"rot": -30.0
+			"rot": -30.0,
+			"cd": {
+				2: "Fısıltı Mağarası'ndaki Kadim Taş Golem kule kristallerini karartıyor. Portaldan veya üst menüden Zindan'a gir!",
+				3: "Golem'i devirdin! Şimdi Simyacı Elara ile Ay Kristali simyasına geç.",
+				999: "Fısıltı Mağarası artık özgür, harika iş!"
+			}
 		},
 		{
 			"name": "Nöbetçi Kaptan",
-			"role": "Kuzey Sınırı",
+			"role": "Bölüm 5 • Kuzey Sınırı",
 			"line": "İlerideki Fısıltı Ormanı ve Rün Vadisi sonsuzdur. Dikkatli keşfet!",
 			"model": "res://assets/models/kaykit/characters/Knight.glb",
 			"pos": Vector3(-14.5, 0.2, -27.5),
 			"ch": 0,
-			"rot": 15.0
+			"rot": 15.0,
+			"cd": {
+				5: "Dört element hizalandı! Kuzey kulemizin önündeki Gökyüzü Mührü Kristali'ne dokun ve mührü kır!",
+				6: "Gökyüzü açık! Şimdi kuzey sınırındaki bir [Elit] Rün Golemi yenerek Aura Efsanesi ol!",
+				999: "Surlarımız senin sayende güvende, Komutan!"
+			}
+		},
+		{
+			"name": "Arşivci Orin",
+			"role": "Aura Kroniği [J]",
+			"line": "Tüm kıtanın hikâyesini ve aktif bölümünü görmek için [J] tuşuna bas!",
+			"model": "res://assets/models/kaykit/characters/Mage.glb",
+			"pos": Vector3(6.5, 0.05, 2.5),
+			"ch": 0,
+			"rot": -35.0,
+			"cd": {
+				4: "Aura Yumurtan rezonansa girdi! Üst menüden Çağrı Sunağı'nı aç ve kaderindeki sınıfı uyandır!",
+				6: "Son sınav: Kuzeydeki bir [Elit] Rün Golemi yenerek Aura Efsanesi unvanını kazan!",
+				999: "Adın Aura Kroniği'ne altın harflerle yazıldı!"
+			}
 		}
 	]
 	for n in npcs:
 		var npc := NPCVillager.new()
 		npc.position = n["pos"]
 		world_props.add_child(npc)
-		npc.setup(n["name"], n["role"], n["line"], n["model"], n["ch"], n["rot"])
+		npc.setup(n["name"], n["role"], n["line"], n["model"], n["ch"], n["rot"], n.get("cd", {}))
 
 
 func _build_road_segment(pos: Vector3, size: Vector3) -> void:

@@ -5,6 +5,7 @@ extends Node3D
 var npc_name: String = "Köylü"
 var npc_role: String = ""
 var dialogue_line: String = ""
+var chapter_dialogues: Dictionary = {}
 var quest_chapter_trigger: int = 0
 var _talked_recently: bool = false
 
@@ -15,11 +16,13 @@ func setup(
 	p_dialogue: String,
 	model_path: String,
 	p_chapter: int = 0,
-	facing_deg: float = 0.0
+	facing_deg: float = 0.0,
+	p_chapter_dialogues: Dictionary = {}
 ) -> void:
 	npc_name = p_name
 	npc_role = p_role
 	dialogue_line = p_dialogue
+	chapter_dialogues = p_chapter_dialogues
 	quest_chapter_trigger = p_chapter
 	rotation_degrees.y = facing_deg
 
@@ -78,10 +81,18 @@ func _on_body_entered(body: Node3D) -> void:
 	if not (body is PlayerController) or _talked_recently:
 		return
 	_talked_recently = true
-	NetworkManager.send_chat_message("Bölge", "%s: \"%s\"" % [npc_name, dialogue_line])
+	var active_q := GameState.get_current_active_quest()
+	var active_ch := active_q.chapter if active_q else 999
+	var line_to_say := dialogue_line
+	if chapter_dialogues.has(active_ch):
+		line_to_say = str(chapter_dialogues[active_ch])
+	elif active_ch == 999 and chapter_dialogues.has(999):
+		line_to_say = str(chapter_dialogues[999])
+
+	NetworkManager.send_chat_message("Bölge", "%s: \"%s\"" % [npc_name, line_to_say])
 	if quest_chapter_trigger > 0:
 		if GameState.complete_quest_chapter(quest_chapter_trigger):
-			NetworkManager.send_chat_message("Sistem", "Bölüm %d Görevi Tamamlandı!" % quest_chapter_trigger)
+			NetworkManager.send_chat_message("Sistem", "Bölüm %d Görevi Tamamlandı! Ödüller envanterine ve hesabına eklendi." % quest_chapter_trigger)
 
 	var timer := get_tree().create_timer(4.0)
 	timer.timeout.connect(func(): _talked_recently = false)

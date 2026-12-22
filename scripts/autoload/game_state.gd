@@ -37,8 +37,9 @@ var unlocked_systems: Dictionary = {
 	"sky_island_flight": false
 }
 
-## Zorunlu Başlangıç Görev Zinciri (Bölüm 1-5)
+## Hikâye ve Ana Görev Zinciri (Bölüm 1-6)
 var mandatory_quests: Array[QuestData] = []
+var story_intro_shown: bool = false
 
 ## Envanter & Ekipman (V2.0)
 var equipped_slots: Dictionary = {
@@ -113,42 +114,62 @@ func _init_mandatory_quests() -> void:
 		{
 			"chapter": 1,
 			"id": "ch1_first_gear",
-			"title": "Bölüm 1: İlk Ekipman",
-			"obj": "Başkent Aura Kalesi'ndeki Demirci Usta'ya git; başlangıç destek silahını ve yoldaş uyum tılsımını döv.",
-			"rew": "Temel destek silahı, yoldaş tılsım yuvası ve demircilik tezgahı erişimi.",
+			"title": "Bölüm 1: Kül ve Örs",
+			"speaker": "Demirci Usta",
+			"lore": "Gökyüzü Mührü çatladığından beri Başkent Aura Kalesi'nin dışındaki ormanlar vahşi rün enerjisiyle doldu. Surların dışına çıkmadan önce Demirci Usta'nın senin ve yoldaşın için hazırladığı ilk ekipmanı teslim almalısın.",
+			"obj": "Başkent Aura Kalesi'ndeki Demirci Usta'ya git; başlangıç destek silahını ve yoldaş uyum tılsımını al.",
+			"rew": "Başlangıç Destek Kılıcı, Yoldaş Uyum Tılsımı, +150 Altın, +100 XP.",
 			"sys": "blacksmith_workbench"
 		},
 		{
 			"chapter": 2,
 			"id": "ch2_first_dungeon",
-			"title": "Bölüm 2: İlk Zindan",
-			"obj": "Karakter ve yoldaşını Seviye 10'a ulaştır; Fısıltı Mağarası zindanına girip zindan koruyucusunu temizle.",
-			"rew": "Zindan bulucu, günlük zindan anahtarı ve zanaat tarifi düşürme özelliği.",
+			"title": "Bölüm 2: Fısıltı Mağarası",
+			"speaker": "Zindan Rehberi Lyra",
+			"lore": "Kalenin altındaki yeraltı rün damarlarını besleyen Fısıltı Mağarası'nda Kadim Taş Golem uyandı. Golem'in öfkesi kule kristallerini karartıyor; mağaraya girip onu durdurmalısın.",
+			"obj": "Fısıltı Mağarası zindanına gir ve Kadim Taş Golem'i (Ancient Stone Golem) yen.",
+			"rew": "Kadim Golem Yumurtası, +300 Altın, +250 XP ve zindan ustalığı.",
 			"sys": "dungeon_finder"
 		},
 		{
 			"chapter": 3,
 			"id": "ch3_alchemy_crafting",
-			"title": "Bölüm 3: Simya & Üretim",
-			"obj": "Açık dünyadaki rün vadilerinden 10 adet Ay Kristali topla ve Simyacı'da ilk Büyüme İksirini üret.",
-			"rew": "Simya, madencilik ve bitki toplama mesleklerinin tam kilidi.",
+			"title": "Bölüm 3: Ay Kristali Simyası",
+			"speaker": "Simyacı Elara",
+			"lore": "Golem yenildi ancak Aura Yumurtan ile yoldaşının gerçek potansiyeline ulaşması için kıtanın doğal Ay Kristalleri gerekiyor. Simyacı Elara'nın tarifini kullanarak ilk Büyüme İksirini damıt.",
+			"obj": "Açık dünyadan 10 Ay Kristali topla ve [C] Zanaat tezgahında Büyüme İksiri üret.",
+			"rew": "Simya ustalığı, +200 Altın, +200 XP.",
 			"sys": "alchemy_mining"
 		},
 		{
 			"chapter": 4,
 			"id": "ch4_class_awakening",
-			"title": "Bölüm 4: Sınıf Uyanışı",
-			"obj": "Seviye 20'ye ulaş ve Çağrı Sunağı'nda ilk sınıf uzmanlık denemesini gerçekleştir.",
-			"rew": "Sınıf pasif yetenek ağacı ve 4. aktif destek yeteneği yuvası.",
+			"title": "Bölüm 4: Kader Sunağı",
+			"speaker": "Arşivci Orin",
+			"lore": "Yumurtandaki Aura Rezonansı artık kadim sınıfları uyandıracak kadar güçlü. Başkent Meydanı'ndaki Çağrı Sunağı'na bağlanarak gerçek savaşçı kimliğini uyandır.",
+			"obj": "Üst menüden Çağrı Sunağı'nı aç ve ilk sınıf uyanış çağrısını gerçekleştir.",
+			"rew": "Sınıf pasif uyumu, +250 Elmas, +250 XP.",
 			"sys": "class_passive_tree"
 		},
 		{
 			"chapter": 5,
 			"id": "ch5_sky_seal",
 			"title": "Bölüm 5: Gökyüzü Mührü",
-			"obj": "Yoldaşınla bağ puanını artırıp yüzen ada tapınağındaki mührü kır.",
-			"rew": "B+ derece yoldaşlarda tam uçuş/binek sürüşü ve yüksek ada erişimi.",
+			"speaker": "Nöbetçi Kaptan",
+			"lore": "Dört element düğümü yeniden hizalandı! Başkent Aura Kalesi'nin kuzeyindeki Tapınak Kulesi'nde kilitli duran Gökyüzü Mührü'nü kırarak gökleri yoldaşına aç.",
+			"obj": "Aura Kalesi kuzey kulesindeki Gökyüzü Mührü Kristali'ne ulaş (veya Harita [M] üzerinden mührü kır).",
+			"rew": "B+ Uçuş/Binek kilidi, 'Gökyüzü Fatihi' unvanı, +500 Altın, +300 Elmas.",
 			"sys": "sky_island_flight"
+		},
+		{
+			"chapter": 6,
+			"id": "ch6_aura_legend",
+			"title": "Bölüm 6: Aura Kıtasının Efsanesi",
+			"speaker": "Arşivci Orin",
+			"lore": "Gökyüzü Mührü kırıldı, fakat Hiçlik fırtınasının son kalıntısı olan Elit Rün Golemleri kuzey sınırında hala tehdit oluşturuyor. Bir Elit Rün Golemi alt ederek kıtaya barışı getir!",
+			"obj": "Açık dünyada en az 1 adet [Elit] Rün Golemi yenerek Aura Efsanesi ol.",
+			"rew": "'Aura Efsanesi' (+600 CP) Mitik Unvanı, +1000 Altın, +500 Elmas.",
+			"sys": "aura_legend_endgame"
 		}
 	]
 
@@ -158,6 +179,8 @@ func _init_mandatory_quests() -> void:
 		q.chapter = entry["chapter"]
 		q.quest_id = entry["id"]
 		q.title = entry["title"]
+		q.story_lore = entry["lore"]
+		q.chapter_speaker = entry["speaker"]
 		q.objective_desc = entry["obj"]
 		q.reward_desc = entry["rew"]
 		q.unlocked_system_key = entry["sys"]
@@ -231,9 +254,53 @@ func complete_quest_chapter(chapter: int) -> bool:
 			q.is_completed = true
 			if not q.unlocked_system_key.is_empty():
 				unlocked_systems[q.unlocked_system_key] = true
+			_grant_chapter_rewards(chapter)
 			quest_completed.emit(chapter, q.unlocked_system_key)
+			SoundFX.play_level_up()
+			var next_q := get_current_active_quest()
+			if next_q:
+				NetworkManager.send_chat_message("Hikâye", "Yeni Bölüm Açıldı -> %s: %s" % [next_q.title, next_q.objective_desc])
+			else:
+				NetworkManager.send_chat_message("Hikâye", "TEBRİKLER! Aura Kıtası'nın tüm ana hikâye bölümlerini tamamladınız!")
 			return true
 	return false
+
+
+func _grant_chapter_rewards(chapter: int) -> void:
+	match chapter:
+		1:
+			add_inventory_item("starter_support_sword", "Başlangıç Destek Kılıcı", "Silah", 140, 1)
+			add_inventory_item("companion_charm", "Yoldaş Uyum Tılsımı", "Yoldaş Eyeri", 120, 1)
+			gold += 150
+			grant_xp(100)
+		2:
+			gold += 300
+			grant_xp(250)
+		3:
+			gold += 200
+			grant_xp(200)
+		4:
+			diamonds += 250
+			grant_xp(250)
+		5:
+			gold += 500
+			diamonds += 300
+			grant_xp(400)
+			unlock_title("sky_conqueror", "Gökyüzü Fatihi", 420)
+		6:
+			gold += 1000
+			diamonds += 500
+			grant_xp(600)
+			unlock_title("aura_legend", "Aura Efsanesi", 600)
+	currency_changed.emit(gold, diamonds, star_dust)
+
+
+func unlock_title(title_id: String, title_name: String, cp_bonus: int) -> void:
+	for t in earned_titles:
+		if t["id"] == title_id:
+			return
+	earned_titles.append({"id": title_id, "name": title_name, "cp_bonus": cp_bonus})
+	egg_updated.emit()
 
 
 func get_current_active_quest() -> QuestData:
