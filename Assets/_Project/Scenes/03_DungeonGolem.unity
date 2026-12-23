@@ -3398,6 +3398,114 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 437539123}
   m_Mesh: {fileID: -2634147639830484596, guid: 4819ab1c27f50344ca47eb93a02a1e4c, type: 3}
+--- !u!1 &447828222
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 447828226}
+  - component: {fileID: 447828225}
+  - component: {fileID: 447828224}
+  - component: {fileID: 447828223}
+  m_Layer: 0
+  m_Name: Portal_EarlyExit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &447828223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 447828222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4047ddb177d69074395a76bff913daa3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AuraWorld.Runtime::AuraWorld.World.DungeonPortalTrigger
+  portalName: "K\u0131y\u0131k\xF6y'e D\xF6n\xFC\u015F"
+  targetSceneName: 03_Kiyikoy
+--- !u!23 &447828224
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 447828222}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 7477495932730216127, guid: 7e0bf4cd443c066488f2dd613104adaf, type: 3}
+  - {fileID: 4817152999641916917, guid: 7e0bf4cd443c066488f2dd613104adaf, type: 3}
+  - {fileID: -5206392471204599819, guid: 7e0bf4cd443c066488f2dd613104adaf, type: 3}
+  - {fileID: -7493410143123070903, guid: 7e0bf4cd443c066488f2dd613104adaf, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &447828225
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 447828222}
+  m_Mesh: {fileID: -4258200719729778427, guid: 7e0bf4cd443c066488f2dd613104adaf, type: 3}
+--- !u!4 &447828226
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 447828222}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.21643962, z: 0, w: 0.976296}
+  m_LocalPosition: {x: -6.5, y: 0, z: 15.5}
+  m_LocalScale: {x: 0.85, y: 0.85, z: 0.85}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &455166846
 GameObject:
   m_ObjectHideFlags: 0
@@ -4088,18 +4196,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: AuraWorld.Runtime::AuraWorld.Player.PlayerController
   maxHp: 1000
+  maxMana: 120
   maxStamina: 100
   cameraTransform: {fileID: 587709344}
   cameraHeight: 1.65
   cameraDistance: 6.2
   mouseSensitivity: 0.14
   visualRoot: {fileID: 420438680}
-  humanAnimatorController: {fileID: 9100000, guid: be50ea435b2592c4bb11268933b6c5ee, type: 2}
-  knightModel: {fileID: 919132149155446097, guid: a0521792f3a46f447a934f7be07ed77a, type: 3}
-  mageModel: {fileID: 919132149155446097, guid: 3d129932d39df044ab59f1c7c9bcb9c6, type: 3}
-  barbarianModel: {fileID: 919132149155446097, guid: a0521792f3a46f447a934f7be07ed77a, type: 3}
-  rogueModel: {fileID: 919132149155446097, guid: 3d129932d39df044ab59f1c7c9bcb9c6, type: 3}
-  rogueHoodedModel: {fileID: 919132149155446097, guid: a0521792f3a46f447a934f7be07ed77a, type: 3}
+  humanAnimatorController: {fileID: 9100000, guid: e89b7d82044b17e4481da7e9963fd3eb, type: 2}
+  knightModel: {fileID: 919132149155446097, guid: e556bafee8d03334fb7bdee9f14f4345, type: 3}
+  mageModel: {fileID: 919132149155446097, guid: 414d145fdb190324cb917271f1915b31, type: 3}
+  barbarianModel: {fileID: 919132149155446097, guid: 01d8eac7fa23a6a41a2d77a27e23bd16, type: 3}
+  rogueModel: {fileID: 919132149155446097, guid: 4d6b118d38744724b967afc9534c63ca, type: 3}
+  rogueHoodedModel: {fileID: 919132149155446097, guid: 58fda0bfc0723164e977194c9612e5ea, type: 3}
 --- !u!143 &549941492
 CharacterController:
   m_ObjectHideFlags: 0
@@ -4649,6 +4758,50 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.99870974, z: -0.050782964, w: 0}
   m_LocalPosition: {x: 0, y: 5.2, z: 17.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &598244691
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 598244693}
+  - component: {fileID: 598244692}
+  m_Layer: 0
+  m_Name: GameSessionBootstrap
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &598244692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 598244691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c85eb918f2b2df849ab227e4c2b55152, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AuraWorld.Runtime::AuraWorld.Core.GameSessionBootstrap
+--- !u!4 &598244693
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 598244691}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5837,6 +5990,103 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 731951809}
   m_Mesh: {fileID: -1762391584312655240, guid: 9b5c3637bddb4dd4696181939d42bb22, type: 3}
+--- !u!1 &732823773
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 732823775}
+  - component: {fileID: 732823774}
+  m_Layer: 0
+  m_Name: Light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!108 &732823774
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 732823773}
+  m_Enabled: 1
+  serializedVersion: 13
+  m_Type: 2
+  m_Color: {r: 0.21960784, g: 0.84705883, b: 1, a: 1}
+  m_Intensity: 2.8
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShapeRadius: 0.025
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!4 &732823775
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 732823773}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -6.5, y: 2.2, z: 15.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &742098228
 GameObject:
   m_ObjectHideFlags: 0
@@ -8629,50 +8879,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 970123199}
   m_Mesh: {fileID: -2634147639830484596, guid: 4819ab1c27f50344ca47eb93a02a1e4c, type: 3}
---- !u!1 &973297320
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 973297322}
-  - component: {fileID: 973297321}
-  m_Layer: 0
-  m_Name: AuraMmoUI
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &973297321
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 973297320}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d31ca350f484544aa727c75d7a6c458, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: AuraWorld.Runtime::AuraWorld.UI.AuraMmoUI
---- !u!4 &973297322
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 973297320}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &976031585
 GameObject:
   m_ObjectHideFlags: 0
@@ -12422,6 +12628,50 @@ Transform:
   - {fileID: 1127466823}
   - {fileID: 853515268}
   m_Father: {fileID: 420438680}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1355047476
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1355047478}
+  - component: {fileID: 1355047477}
+  m_Layer: 0
+  m_Name: KabukYeminiUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1355047477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355047476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ec1fa61997d4284cbfd1f76f390a214, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: AuraWorld.Runtime::AuraWorld.UI.KabukYeminiUI
+--- !u!4 &1355047478
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355047476}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1373497442
 GameObject:
@@ -20310,4 +20560,7 @@ SceneRoots:
   - {fileID: 549941490}
   - {fileID: 587709344}
   - {fileID: 901832922}
-  - {fileID: 973297322}
+  - {fileID: 1355047478}
+  - {fileID: 447828226}
+  - {fileID: 732823775}
+  - {fileID: 598244693}

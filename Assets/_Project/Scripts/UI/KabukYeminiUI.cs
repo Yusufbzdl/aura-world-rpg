@@ -29,7 +29,7 @@ namespace AuraWorld.UI
     /// </summary>
     public class KabukYeminiUI : MonoBehaviour
     {
-        public enum ModalKind { None, Inventory, Egg, Map, Companion, Market, Crafting, Quests, Settings }
+        public enum ModalKind { None, Inventory, Egg, Map, Companion, Market, Crafting, Quests, Dungeon, Settings }
 
         private Font _font;
         private Canvas _canvas;
@@ -67,6 +67,7 @@ namespace AuraWorld.UI
         private string _lastStatusMsg = "";
         private string _pendingNameInput = "Rüzgâr";
         private HatchOutcome _lastHatchOutcome;
+        private DungeonDifficulty _selectedDifficulty = DungeonDifficulty.Normal;
 
         private void Start()
         {
@@ -104,6 +105,7 @@ namespace AuraWorld.UI
         {
             HandleHotkeys();
             _gameClockHours = (_gameClockHours + Time.deltaTime * 0.08f) % 24f;
+            DungeonSystem.TickActiveRun(Time.deltaTime);
             RefreshHudLive();
 
             if (_dialogueTimer > 0f)
@@ -135,6 +137,7 @@ namespace AuraWorld.UI
             else if (kb.bKey.wasPressedThisFrame) ToggleModal(ModalKind.Market);
             else if (kb.cKey.wasPressedThisFrame) ToggleModal(ModalKind.Crafting);
             else if (kb.jKey.wasPressedThisFrame) ToggleModal(ModalKind.Quests);
+            else if (kb.zKey.wasPressedThisFrame) ToggleModal(ModalKind.Dungeon);
         }
 
         public void ToggleModal(ModalKind kind)
@@ -267,12 +270,21 @@ namespace AuraWorld.UI
                 _eggPulseTxt.text = $"<b>Yumurta Nabzı</b>  %{egg.incubationProgress:F0}\nEmek: {egg.TotalEffort}/100 · Besleme: {egg.feedingsToday}/3 · [K]";
             }
 
-            // Minimap clock + weather
+            // Minimap clock + weather (+ live dungeon timer!)
             int hh = Mathf.FloorToInt(_gameClockHours);
             int mm = Mathf.FloorToInt((_gameClockHours - hh) * 60f);
             string weather = (hh >= 6 && hh < 18) ? "Güneşli Sabah" : (hh < 21 ? "Kıyı Esintisi" : "Fırtına Gecesi");
-            string sceneTag = SceneManager.GetActiveScene().name.Contains("Dungeon") ? "Fısıltı Mağarası" : "Kıyıköy · Aervan";
-            _miniMapTxt.text = $"<b>{sceneTag}</b>\nSaat: {hh:00}:{mm:00}\nHava: {weather}\n[M] Harita";
+            if (DungeonSystem.ActiveRun != null && DungeonSystem.ActiveRun.isActive && SceneManager.GetActiveScene().name.Contains("Dungeon"))
+            {
+                var r = DungeonSystem.ActiveRun;
+                var sp = DungeonSystem.GetDifficulty(r.difficulty);
+                _miniMapTxt.text = $"<b>{r.dungeonName}</b>\nZorluk: <color=#{ColorUtility.ToHtmlStringRGB(sp.color)}>{sp.label}</color>\nSüre: {r.elapsedSeconds:F0} sn  ·  [Z] Çık";
+            }
+            else
+            {
+                string sceneTag = SceneManager.GetActiveScene().name.Contains("Dungeon") ? "Zindan Arenası" : "Kıyıköy · Aervan";
+                _miniMapTxt.text = $"<b>{sceneTag}</b>\nSaat: {hh:00}:{mm:00}\nHava: {weather}\n[M] Harita · [Z] Zindan";
+            }
 
             // Interact prompt
             var nearest = NpcInteractable.NearestActive;
@@ -300,6 +312,7 @@ namespace AuraWorld.UI
                 case ModalKind.Market: _modalTitle.text = "TİLO'NUN KULUÇKA DÜKKÂNI & PAZAR  [B]"; BuildMarketModal(); break;
                 case ModalKind.Crafting: _modalTitle.text = "5 MESLEK & ZANAAT TEZGAHI  [C]"; BuildCraftingModal(); break;
                 case ModalKind.Quests: _modalTitle.text = "GÖREVLER & 6 BÖLÜMLÜK HİKÂYE  [J]"; BuildQuestsModal(); break;
+                case ModalKind.Dungeon: _modalTitle.text = "ZİNDANLAR, SEVİYE & ZORLUK  [Z]"; BuildDungeonModal(); break;
                 case ModalKind.Map: _modalTitle.text = "AERVAN DÜNYA HARİTASI  [M]"; BuildMapModal(); break;
                 case ModalKind.Settings: _modalTitle.text = "AYARLAR, KONTROLLER & ERİŞİLEBİLİRLİK  [ESC]"; BuildSettingsModal(); break;
             }
@@ -654,6 +667,85 @@ namespace AuraWorld.UI
             }
         }
 
+        private void BuildDungeonModal()
+        {
+            var gs = GameState.Instance;
+            var spec = DungeonSystem.GetDifficulty(_selectedDifficulty);
+
+            // Active run banner (with safe early exit!)
+            if (DungeonSystem.ActiveRun != null && DungeonSystem.ActiveRun.isActive && SceneManager.GetActiveScene().name.Contains("Dungeon"))
+            {
+                var run = DungeonSystem.ActiveRun;
+                var ab = MakeCard(_modalContent, 835f, 62f, true);
+                AddLbl(ab, $"<b>AKTİF ZİNDAN:</b> {run.dungeonName} [{DungeonSystem.GetDifficulty(run.difficulty).label}]  ·  Süre: {run.elapsedSeconds:F0} sn\n<i>Taktik: {run.bossTactic}</i>", 12, AuraPalette.SunGold, 610f, 44f);
+                MakeBtn(ab, "Kıyıköy'e Dön", 180f, 38f, AuraPalette.CrimsonDanger, () =>
+                {
+                    DungeonSystem.AbandonActiveRun();
+                    CloseModal();
+                    SceneManager.LoadScene("03_Kiyikoy");
+                }, 12);
+            }
+
+            // Difficulty tabs (Normal / Zor / Kabus / Efsanevi)
+            var dCard = MakeCard(_modalContent, 835f, 92f);
+            AddLbl(dCard, $"<b>Zorluk Derecesi Seç</b>  (Mevcut Seviyen: <color=#F6B73C><b>Sv.{gs.PlayerLevel}</b></color>)", 13, AuraPalette.TextPrimary, 805f, 20f);
+            var dRow = MakeRow(dCard, 8f, 34f);
+            foreach (var d in DungeonSystem.Difficulties)
+            {
+                var dv = d.difficulty;
+                bool active = _selectedDifficulty == dv;
+                MakeBtn(dRow, $"{d.label} (+Sv.{d.levelOffset})", 194f, 32f, active ? d.color : AuraPalette.SlateBorder, () =>
+                {
+                    _selectedDifficulty = dv;
+                    RebuildModal();
+                }, 12);
+            }
+            AddLbl(dCard,
+                $"Seçili: <color=#{ColorUtility.ToHtmlStringRGB(spec.color)}><b>{spec.label}</b></color>   ·   " +
+                $"Boss HP: <b>x{spec.hpMult:F2}</b>   ·   Hasar: <b>x{spec.atkMult:F2}</b>   ·   Ödül/XP: <b>x{spec.rewardMult:F2}</b>   ·   " +
+                $"Kadim Toz: <b>%{spec.ancientDustChance * 100:F0}</b>" +
+                (spec.grantsBalanceCharm ? "   ·   <color=#35D67B>+ Denge Tılsımı</color>" : ""),
+                11, AuraPalette.TextPrimary, 805f, 18f);
+
+            // All 6 Story Dungeons with strict level gates
+            foreach (var dng in DungeonSystem.Dungeons)
+            {
+                int req = DungeonSystem.GetRequiredLevel(dng, _selectedDifficulty);
+                bool canEnter = DungeonSystem.CanEnter(gs.PlayerLevel, dng, _selectedDifficulty, out string reason);
+                var rec = DungeonSystem.GetRecord(dng.id, _selectedDifficulty);
+
+                int estGold = Mathf.RoundToInt(dng.baseGoldReward * spec.rewardMult);
+                int estXp = Mathf.RoundToInt(dng.baseXpReward * spec.rewardMult);
+                int estHp = Mathf.RoundToInt(dng.baseBossHp * spec.hpMult);
+
+                string badge = canEnter
+                    ? $"<color=#35D67B>[AÇIK · Sv.{req}+]</color>"
+                    : (!dng.isScenePlayable ? "<color=#93A7C7>[YAKINDA]</color>" : $"<color=#FF6666>[KİLİTLİ · Sv.{req} Gerekli]</color>");
+                string recTxt = rec != null ? $"  ·  Rekor: {rec.clearCount}x ({rec.bestTimeSeconds:F0} sn)" : "";
+
+                var card = MakeCard(_modalContent, 835f, 84f, true);
+                AddLbl(card,
+                    $"{badge}  <b>Bölüm {dng.chapter}: {dng.name}</b>  <color=#8DD8FF>({dng.regionName})</color>{recTxt}\n" +
+                    $"Patron: <b>{dng.bossName}</b> (HP {estHp})  ·  Ödül: <color=#F6B73C>{estGold} Altın</color>, <color=#38D8FF>{estXp} XP</color>\n" +
+                    $"<i>Taktik: {dng.bossTactic}</i>",
+                    11, AuraPalette.TextPrimary, 660f, 68f);
+
+                var dRef = dng;
+                var diffRef = _selectedDifficulty;
+                MakeBtn(card, canEnter ? "GİR" : (!dng.isScenePlayable ? "Yakında" : $"Sv.{req}"), 136f, 40f,
+                    canEnter ? spec.color : AuraPalette.SlateBorder,
+                    canEnter ? (Action)(() =>
+                    {
+                        if (DungeonSystem.TryStartRun(gs, dRef, diffRef, out string msg))
+                        {
+                            CloseModal();
+                            SceneManager.LoadScene(dRef.sceneName);
+                        }
+                        else ShowDialogue("Zindan", msg);
+                    }) : null, 12);
+            }
+        }
+
         private void BuildMapModal()
         {
             AddLbl(_modalContent, "<b>Aervan Kıtası — 6 Ana Bölge & Hızlı Seyahat</b>", 14, AuraPalette.SunGold, 820f);
@@ -786,7 +878,7 @@ namespace AuraWorld.UI
             _questTxt = AddLbl(qt, "Görev", 11, AuraPalette.TextPrimary, 222f, 110f);
 
             // CENTER-BOTTOM INTERACT PROMPT ([F])
-            var ip = MakePanel(_canvas.transform, "InteractPrompt", new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 174), new Vector2(390, 36), AuraPalette.ObsidianNight, 0.94f);
+            var ip = MakePanel(_canvas.transform, "InteractPrompt", new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 198), new Vector2(390, 36), AuraPalette.ObsidianNight, 0.94f);
             _interactRoot = ip.gameObject;
             _interactTxt = AddLbl(ip, "[F] Konuş", 13, AuraPalette.SunGold, 370f, 34f);
             _interactTxt.alignment = TextAnchor.MiddleCenter;
@@ -795,7 +887,7 @@ namespace AuraWorld.UI
             _interactRoot.SetActive(false);
 
             // NPC DIALOGUE BANNER (above skill bar — never overlaps!)
-            var dlg = MakePanel(_canvas.transform, "NpcDialogue", new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 96), new Vector2(600, 62), AuraPalette.ObsidianNight, 0.95f);
+            var dlg = MakePanel(_canvas.transform, "NpcDialogue", new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 122), new Vector2(600, 62), AuraPalette.ObsidianNight, 0.95f);
             _dialogueRoot = dlg.gameObject;
             var dlv = dlg.gameObject.AddComponent<VerticalLayoutGroup>();
             dlv.padding = new RectOffset(14, 14, 8, 8);
@@ -837,19 +929,20 @@ namespace AuraWorld.UI
                 cdGo.SetActive(false);
             }
 
-            // 6. BOTTOM-RIGHT: Clean 4x2 Menu Grid (short crisp labels!)
-            var mn = MakePanel(_canvas.transform, "MenuCluster", new Vector2(1, 0), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-12, 12), new Vector2(304, 78), AuraPalette.ObsidianNight, 0.90f);
+            // 6. BOTTOM-RIGHT: Clean 3x3 Menu Grid (including Zindan [Z]!)
+            var mn = MakePanel(_canvas.transform, "MenuCluster", new Vector2(1, 0), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-12, 12), new Vector2(304, 108), AuraPalette.ObsidianNight, 0.90f);
             var mg = mn.gameObject.AddComponent<GridLayoutGroup>();
             mg.padding = new RectOffset(6, 6, 6, 6); mg.spacing = new Vector2(4, 4);
-            mg.cellSize = new Vector2(70, 31); mg.constraint = GridLayoutGroup.Constraint.FixedColumnCount; mg.constraintCount = 4;
-            MakeBtn(mn, "Çanta [I]", 70, 31, AuraPalette.DeepSapphire, () => ToggleModal(ModalKind.Inventory), 10);
-            MakeBtn(mn, "Kuluçka", 70, 31, new Color(0.18f, 0.48f, 0.56f), () => ToggleModal(ModalKind.Egg), 10);
-            MakeBtn(mn, "Harita", 70, 31, AuraPalette.DeepSapphire, () => ToggleModal(ModalKind.Map), 10);
-            MakeBtn(mn, "Yoldaş", 70, 31, AuraPalette.DeepSapphire, () => ToggleModal(ModalKind.Companion), 10);
-            MakeBtn(mn, "Tilo [B]", 70, 31, new Color(0.46f, 0.34f, 0.14f), () => ToggleModal(ModalKind.Market), 10);
-            MakeBtn(mn, "Meslek", 70, 31, AuraPalette.DeepSapphire, () => ToggleModal(ModalKind.Crafting), 10);
-            MakeBtn(mn, "Görev", 70, 31, AuraPalette.DeepSapphire, () => ToggleModal(ModalKind.Quests), 10);
-            MakeBtn(mn, "Ayar", 70, 31, AuraPalette.SlateBorder, () => ToggleModal(ModalKind.Settings), 10);
+            mg.cellSize = new Vector2(94, 29); mg.constraint = GridLayoutGroup.Constraint.FixedColumnCount; mg.constraintCount = 3;
+            MakeBtn(mn, "Çanta [I]", 94, 29, AuraPalette.DeepSapphire, () => ToggleModal(ModalKind.Inventory), 10);
+            MakeBtn(mn, "Kuluçka [K]", 94, 29, new Color(0.18f, 0.48f, 0.56f), () => ToggleModal(ModalKind.Egg), 10);
+            MakeBtn(mn, "Zindan [Z]", 94, 29, new Color(0.48f, 0.20f, 0.46f), () => ToggleModal(ModalKind.Dungeon), 10);
+            MakeBtn(mn, "Harita [M]", 94, 29, AuraPalette.DeepSapphire, () => ToggleModal(ModalKind.Map), 10);
+            MakeBtn(mn, "Yoldaş [P]", 94, 29, AuraPalette.DeepSapphire, () => ToggleModal(ModalKind.Companion), 10);
+            MakeBtn(mn, "Tilo [B]", 94, 29, new Color(0.46f, 0.34f, 0.14f), () => ToggleModal(ModalKind.Market), 10);
+            MakeBtn(mn, "Meslek [C]", 94, 29, AuraPalette.DeepSapphire, () => ToggleModal(ModalKind.Crafting), 10);
+            MakeBtn(mn, "Görev [J]", 94, 29, AuraPalette.DeepSapphire, () => ToggleModal(ModalKind.Quests), 10);
+            MakeBtn(mn, "Ayar [Esc]", 94, 29, AuraPalette.SlateBorder, () => ToggleModal(ModalKind.Settings), 10);
         }
 
         private void BuildModalShell()

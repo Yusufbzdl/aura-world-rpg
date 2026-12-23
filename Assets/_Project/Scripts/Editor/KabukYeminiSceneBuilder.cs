@@ -52,6 +52,7 @@ namespace AuraWorld.Editor
             BuildLoginScene(loginPath);
             BuildCharCreateScene(charPath, ctrl);
             BuildKiyikoyScene(kiyikoyPath, ctrl);
+            UpgradeDungeonScene(dungeonPath, ctrl);
 
             EditorBuildSettings.scenes = new[]
             {
@@ -263,6 +264,14 @@ namespace AuraWorld.Editor
             var forge = Spawn("Assets/_Project/Art/Environment/Landmarks/Aura_BlacksmithForge.fbx", "Crafting_Forge", world, new Vector3(9.8f, 0f, 4.5f), -55f);
             if (forge != null) forge.AddComponent<NpcInteractable>().Configure("Kıyıköy Zanaat Tezgâhı", "Demircilik, Simyacılık ve Aşçılık tarifleriyle eşya ve Kabuk Cilası üret!", 0, "Crafting", "Üretim");
 
+            // Dungeon Portal Landmark (opens Dungeon modal with level gates & 4 difficulties!)
+            var dngPortal = Spawn("Assets/_Project/Art/Environment/Landmarks/Aura_DungeonPortal.fbx", "Portal_Dungeons", world, new Vector3(17.5f, 0f, -20.5f), -35f, 1.0f);
+            if (dngPortal != null)
+            {
+                dngPortal.AddComponent<NpcInteractable>().Configure("Zindan Kapısı", "Seviye ve zorluk dereceni (Normal / Zor / Kabus / Efsanevi) seçerek zindana gir!", 0, "Dungeon", "Zindanlar");
+                AddLight(new Vector3(17.5f, 2.6f, -20.5f), AuraPalette.VoidPurple, 14f, 3.6f);
+            }
+
             // Stylized Trees lining the village
             string treeA = "Assets/_Project/Art/Environment/Foliage/Env_StylizedTree_A.fbx";
             string treeB = "Assets/_Project/Art/Environment/Foliage/Env_StylizedTree_B.fbx";
@@ -322,6 +331,56 @@ namespace AuraWorld.Editor
             // Attach PDF-faithful KabukYeminiUI
             new GameObject("KabukYeminiUI").AddComponent<KabukYeminiUI>();
 
+            EditorSceneManager.SaveScene(sc, scenePath);
+        }
+
+        private static void UpgradeDungeonScene(string scenePath, AnimatorController ctrl)
+        {
+            if (!System.IO.File.Exists(scenePath)) return;
+            var sc = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+
+            // Replace legacy AuraMmoUI with KabukYeminiUI
+            var oldUi = GameObject.Find("AuraMmoUI");
+            if (oldUi != null) Object.DestroyImmediate(oldUi);
+            if (GameObject.Find("KabukYeminiUI") == null)
+                new GameObject("KabukYeminiUI").AddComponent<KabukYeminiUI>();
+
+            // Ensure player uses fixed Quaternion animated fantasy hero models
+            var playerGo = GameObject.Find("Player");
+            if (playerGo != null)
+            {
+                var pc = playerGo.GetComponent<PlayerController>();
+                var visRoot = playerGo.transform.Find("VisualRoot");
+                if (pc != null && visRoot != null)
+                {
+                    pc.ConfigureCameraAndModels(
+                        Camera.main != null ? Camera.main.transform : null,
+                        visRoot,
+                        Load($"{CharDir}/Hero_Knight.fbx"),
+                        Load($"{CharDir}/Hero_Mage.fbx"),
+                        Load($"{CharDir}/Hero_Blacksmith.fbx"),
+                        Load($"{CharDir}/Hero_Assassin.fbx"),
+                        Load($"{CharDir}/Hero_Archer.fbx"),
+                        ctrl);
+                }
+            }
+
+            // Ensure safe early-exit portal to Kıyıköy so player is NEVER trapped!
+            if (GameObject.Find("Portal_EarlyExit") == null)
+            {
+                var exit = Spawn("Assets/_Project/Art/Environment/Landmarks/Aura_DungeonPortal.fbx", "Portal_EarlyExit", null, new Vector3(-6.5f, 0f, 15.5f), 25f, 0.85f);
+                if (exit != null)
+                {
+                    exit.AddComponent<DungeonPortalTrigger>().Configure("Kıyıköy'e Dönüş", "03_Kiyikoy");
+                    AddLight(new Vector3(-6.5f, 2.2f, 15.5f), AuraPalette.AuraCyan, 10f, 2.8f);
+                }
+            }
+
+            // Ensure GameSessionBootstrap exists when loaded directly
+            if (GameObject.Find("GameSessionBootstrap") == null)
+                new GameObject("GameSessionBootstrap").AddComponent<GameSessionBootstrap>();
+
+            EditorSceneManager.MarkSceneDirty(sc);
             EditorSceneManager.SaveScene(sc, scenePath);
         }
 

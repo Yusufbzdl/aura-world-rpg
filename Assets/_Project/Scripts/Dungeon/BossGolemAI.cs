@@ -3,6 +3,7 @@ using System.Collections;
 using AuraWorld.Core;
 using AuraWorld.Data;
 using AuraWorld.Player;
+using AuraWorld.Systems;
 using AuraWorld.VFX;
 using AuraWorld.World;
 using UnityEngine;
@@ -30,6 +31,8 @@ namespace AuraWorld.Dungeon
         public Vector3 WorldCenter => transform.position + Vector3.up * 2.8f;
 
         private float _attackTimer = 2.8f;
+        private int _scaledDamage = 90;
+        private string _displayName = "Ancient Stone Golem";
         private Vector3 _basePos;
         private PlayerController _player;
 
@@ -37,10 +40,16 @@ namespace AuraWorld.Dungeon
 
         private void Start()
         {
+            if (DungeonSystem.ActiveRun != null && DungeonSystem.ActiveRun.isActive)
+            {
+                maxHp = Mathf.Max(500, DungeonSystem.ActiveRun.scaledBossHp);
+                _scaledDamage = Mathf.Max(45, DungeonSystem.ActiveRun.scaledBossAtk);
+                _displayName = $"{DungeonSystem.ActiveRun.bossName} [{DungeonSystem.GetDifficulty(DungeonSystem.ActiveRun.difficulty).label}]";
+            }
             CurrentHp = maxHp;
             _basePos = transform.position;
             if (coreLight == null) coreLight = GetComponentInChildren<Light>();
-            _player = FindFirstObjectByType<PlayerController>();
+            _player = FindAnyObjectByType<PlayerController>();
 
             if (GetComponent<Collider>() == null)
             {
@@ -94,7 +103,7 @@ namespace AuraWorld.Dungeon
                     new Vector2(_player.transform.position.x, _player.transform.position.z),
                     new Vector2(targetPos.x, targetPos.z)) <= 4.4f)
             {
-                _player.TakeDamage(CurrentPhase == 2 ? 130f : 90f, this);
+                _player.TakeDamage(CurrentPhase == 2 ? _scaledDamage * 1.4f : _scaledDamage, this);
             }
         }
 
@@ -103,6 +112,7 @@ namespace AuraWorld.Dungeon
             if (IsDead || CurrentHp <= 0) return;
 
             CurrentHp = Mathf.Max(0, CurrentHp - amount);
+            if (_player != null) _player.SetTargetInfo(_displayName, CurrentHp, maxHp);
             SkillVFXService.Instance.SpawnDamagePopup(WorldCenter + Vector3.up * 0.9f, amount, isCombo);
 
             if (CurrentPhase == 1 && CurrentHp <= maxHp * 0.5f)
@@ -130,18 +140,27 @@ namespace AuraWorld.Dungeon
             var col = GetComponent<Collider>();
             if (col != null) col.enabled = false;
 
-            GameState.Instance.AddSpareEgg("Kadim Golem Yumurtası", AuraElement.HolyGold);
-            GameState.Instance.CompleteQuestChapter(2);
+            if (DungeonSystem.ActiveRun != null && DungeonSystem.ActiveRun.isActive)
+            {
+                string rewardMsg = DungeonSystem.CompleteActiveRun(GameState.Instance);
+                if (!string.IsNullOrEmpty(rewardMsg))
+                    GameState.Instance.RaiseDialogue("Zindan Tamamlandı!", rewardMsg);
+            }
+            else
+            {
+                GameState.Instance.AddSpareEgg("Kadim Golem Yumurtası", AuraElement.HolyGold);
+                GameState.Instance.CompleteQuestChapter(2);
+            }
             BossDefeated?.Invoke();
             SkillVFXService.Instance.SpawnBurst(WorldCenter, "star_crystal", 24);
 
-            // Spawn return portal to Aura Capital
+            // Spawn return portal to Kıyıköy
             if (exitPortalPrefab != null)
             {
                 var p = Instantiate(exitPortalPrefab, new Vector3(0f, 0f, -10f), Quaternion.identity);
-                p.name = "Portal_ReturnCapital";
+                p.name = "Portal_ReturnKiyikoy";
                 var trig = p.AddComponent<DungeonPortalTrigger>();
-                trig.Configure("Aura Kalesi'ne Dönüş", "02_AuraWorldHub");
+                trig.Configure("Kıyıköy'e Dönüş", "03_Kiyikoy");
             }
 
             float t = 0f;

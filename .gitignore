@@ -42,6 +42,8 @@ crashlytics-build.properties
 
 # Legacy Godot & backups (already preserved in earlier git history & local disk)
 _legacy_godot/
+__pycache__/
+*.pyc
 
 # OS & misc
 .DS_Store
