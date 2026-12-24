@@ -3,7 +3,37 @@ guid: f02df1b18ac778c4e84f337e58b75e2f
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Forge_DarkStone
+    second: {fileID: 2100000, guid: b02b4e551cae5fb4b91c9d0cab5fadb6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Forge_Embers
+    second: {fileID: 2100000, guid: ac24ab9321116994ab4e57126e9d2420, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Forge_Iron
+    second: {fileID: 2100000, guid: b89a20f337a95514da57ba37f4310516, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Forge_Stone
+    second: {fileID: 2100000, guid: b5c9882ed109a2341beb628bf1a18366, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Forge_Water
+    second: {fileID: 2100000, guid: b6cd34b36ab5ba543a318696d0f24702, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Forge_Wood
+    second: {fileID: 2100000, guid: 18429631861ecd5459329ab0d53d8ce9, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

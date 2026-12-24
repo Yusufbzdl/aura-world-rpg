@@ -3,7 +3,22 @@ guid: 90f26f03e968b294eb423ecbca441bb6
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cr_Claw
+    second: {fileID: 2100000, guid: 86f8362401dcc6d4a9eaf279a4242c5c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cr_Decay
+    second: {fileID: 2100000, guid: 2c920d261c2a5f141bcaf55b2f8e59a7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cr_Shell
+    second: {fileID: 2100000, guid: 03e90c8eacfdbdc41951e9e7381efb11, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

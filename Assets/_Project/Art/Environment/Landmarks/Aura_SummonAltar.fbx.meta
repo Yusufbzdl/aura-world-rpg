@@ -3,7 +3,27 @@ guid: 20a32844e02762843aea74d6e5daae52
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Altar_CyanRune
+    second: {fileID: 2100000, guid: 8b4001721e5ab174fbd54a84821ab43d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Altar_Fire
+    second: {fileID: 2100000, guid: ac24ab9321116994ab4e57126e9d2420, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Altar_Gold
+    second: {fileID: 2100000, guid: 123eb4fc0b389de4fae12b295bb19872, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Altar_Iron
+    second: {fileID: 2100000, guid: c5fb33ef102c12942892d80fc2c43646, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

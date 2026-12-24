@@ -3,7 +3,12 @@ guid: 99388f288bc6d2d408f8660a7609d7cc
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wooden_bookshelf_worn
+    second: {fileID: 2100000, guid: 18429631861ecd5459329ab0d53d8ce9, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

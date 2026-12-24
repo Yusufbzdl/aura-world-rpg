@@ -3,7 +3,22 @@ guid: 03728cf3d11c5d943a9a9c54ab0704bb
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stall_DarkWood
+    second: {fileID: 2100000, guid: 18429631861ecd5459329ab0d53d8ce9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stall_Gold
+    second: {fileID: 2100000, guid: 123eb4fc0b389de4fae12b295bb19872, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Stall_Wood
+    second: {fileID: 2100000, guid: 18429631861ecd5459329ab0d53d8ce9, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

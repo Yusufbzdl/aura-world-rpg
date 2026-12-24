@@ -3,7 +3,27 @@ guid: 3f6ad5c245d57844c9cd2e17a79062e4
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RT_Gold
+    second: {fileID: 2100000, guid: 123eb4fc0b389de4fae12b295bb19872, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RT_Moss
+    second: {fileID: 2100000, guid: 0bc2f47e3f71d984abc757426682251e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RT_Rune
+    second: {fileID: 2100000, guid: b3fdef9def929784dbe70857865a76b7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RT_Stone
+    second: {fileID: 2100000, guid: e09183d72159d3c4983d9f2ebe432b5c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,27 @@ guid: 22c65adae5a2ac140b36530ec5441c96
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: H_Roof
+    second: {fileID: 2100000, guid: f51913161e4bc1f459590bff3a69a652, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: H_Stone
+    second: {fileID: 2100000, guid: e09183d72159d3c4983d9f2ebe432b5c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: H_WinGlow
+    second: {fileID: 2100000, guid: 8b4001721e5ab174fbd54a84821ab43d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: H_Wood
+    second: {fileID: 2100000, guid: 18429631861ecd5459329ab0d53d8ce9, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

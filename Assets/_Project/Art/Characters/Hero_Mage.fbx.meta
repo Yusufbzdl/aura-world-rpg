@@ -3,7 +3,42 @@ guid: 414d145fdb190324cb917271f1915b31
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hero_Cape
+    second: {fileID: 2100000, guid: 153327fc8c0fc2c4ea21863fdfccf396, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hero_Pauldron
+    second: {fileID: 2100000, guid: 87b7711e0d86d5547a14586b2584a0bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hero_WizHat
+    second: {fileID: 2100000, guid: 9213d15036a1ede4ab6e1da6c4065b57, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hero_WizTrim
+    second: {fileID: 2100000, guid: 123eb4fc0b389de4fae12b295bb19872, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VanguardBodyMat
+    second: {fileID: 2100000, guid: 823eb9a81d608884eabb53d16ea4657d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vanguard_VisorMat
+    second: {fileID: 2100000, guid: 2fc99985980341c4cb533ca6288d6466, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: mage_texture
+    second: {fileID: 2100000, guid: c5fb33ef102c12942892d80fc2c43646, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

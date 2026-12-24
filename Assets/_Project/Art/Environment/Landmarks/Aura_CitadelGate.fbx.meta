@@ -3,7 +3,27 @@ guid: 58e2436c5c2eed74a9d41ee512c646f3
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CitadelCrystal
+    second: {fileID: 2100000, guid: 8b4001721e5ab174fbd54a84821ab43d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CitadelGold
+    second: {fileID: 2100000, guid: 123eb4fc0b389de4fae12b295bb19872, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CitadelRoof
+    second: {fileID: 2100000, guid: f51913161e4bc1f459590bff3a69a652, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CitadelStone
+    second: {fileID: 2100000, guid: e09183d72159d3c4983d9f2ebe432b5c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,12 @@ guid: ec455304607882f42ab8cdb73aca43e7
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: stone_fire_pit
+    second: {fileID: 2100000, guid: e09183d72159d3c4983d9f2ebe432b5c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

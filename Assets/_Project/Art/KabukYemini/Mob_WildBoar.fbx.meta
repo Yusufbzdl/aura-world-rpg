@@ -3,7 +3,27 @@ guid: d8693d2916fb4264cb004c9d85bbe670
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WB_Dark
+    second: {fileID: 2100000, guid: e4794296b141dd646a28aad7fba57eef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WB_Eye
+    second: {fileID: 2100000, guid: 7e623410742a7704d8fd33d10f044d46, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WB_Fur
+    second: {fileID: 2100000, guid: eaed751f208c12e40beb6df7d259e503, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WB_Tusk
+    second: {fileID: 2100000, guid: 4063f215d81a24043b50bd7e8d40d5e3, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

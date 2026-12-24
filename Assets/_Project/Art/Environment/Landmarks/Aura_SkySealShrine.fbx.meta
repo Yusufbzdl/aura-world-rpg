@@ -3,7 +3,27 @@ guid: 0b956a81638a39748b91a1afe1e05261
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShrineCyan
+    second: {fileID: 2100000, guid: 8b4001721e5ab174fbd54a84821ab43d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShrineDarkStone
+    second: {fileID: 2100000, guid: e09183d72159d3c4983d9f2ebe432b5c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShrineGold
+    second: {fileID: 2100000, guid: 123eb4fc0b389de4fae12b295bb19872, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShrineStone
+    second: {fileID: 2100000, guid: e09183d72159d3c4983d9f2ebe432b5c, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

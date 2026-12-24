@@ -3,7 +3,42 @@ guid: e556bafee8d03334fb7bdee9f14f4345
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hero_Cape
+    second: {fileID: 2100000, guid: 3466e2ce9ca66f34395f27e8754c69e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hero_Crest
+    second: {fileID: 2100000, guid: 123eb4fc0b389de4fae12b295bb19872, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hero_Pauldron
+    second: {fileID: 2100000, guid: 87b7711e0d86d5547a14586b2584a0bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VanguardBodyMat
+    second: {fileID: 2100000, guid: 3f85314a4f217a7408cf136013901ded, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vanguard_VisorMat
+    second: {fileID: 2100000, guid: 2fc99985980341c4cb533ca6288d6466, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: knight_texture
+    second: {fileID: 2100000, guid: c5fb33ef102c12942892d80fc2c43646, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: knight_texture.001
+    second: {fileID: 2100000, guid: c5fb33ef102c12942892d80fc2c43646, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

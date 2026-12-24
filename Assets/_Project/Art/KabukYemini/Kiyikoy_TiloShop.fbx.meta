@@ -3,7 +3,57 @@ guid: cb6aaa2f563c8e54580b6905960d842e
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: T_Cream
+    second: {fileID: 2100000, guid: a7346082a3533644b93310f602a38058, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: T_DarkWood
+    second: {fileID: 2100000, guid: f3baeb01891f1de4fb888e52e24e57f2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: T_EggCyan
+    second: {fileID: 2100000, guid: 75e952b279b4b0745a86ad779f30df36, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: T_EggFire
+    second: {fileID: 2100000, guid: 790eacbe2d6d39c4ca39f6487aa08434, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: T_EggVoid
+    second: {fileID: 2100000, guid: 56e0fb8382ed34d439d91fc9cf88ac13, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: T_Gold
+    second: {fileID: 2100000, guid: 123eb4fc0b389de4fae12b295bb19872, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: T_Lantern
+    second: {fileID: 2100000, guid: 6dce14da31b164c4382d9706abf34d3a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: T_Straw
+    second: {fileID: 2100000, guid: c3d005ce3f1133745a349548e34c71e2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: T_Teal
+    second: {fileID: 2100000, guid: 1751626ef8a10ae43b9058b101aafbe0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: T_Wood
+    second: {fileID: 2100000, guid: 18429631861ecd5459329ab0d53d8ce9, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -27,7 +27,7 @@ namespace AuraWorld.UI
         private GameObject _currentPreview;
         private RectTransform _leftPanel;
         private InputField _nameInput;
-        private float _yaw = 180f;
+        private float _yaw = 0f; // Hero FBXs face local -Z (directly toward camera at z = -3.6)
 
         public void Configure(Transform stage, GameObject knight, GameObject mage, GameObject archer, GameObject assassin, RuntimeAnimatorController ctrl)
         {

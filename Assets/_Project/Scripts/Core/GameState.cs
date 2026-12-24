@@ -206,67 +206,67 @@ namespace AuraWorld.Core
             MandatoryQuests.Add(new QuestData
             {
                 chapter = 1,
-                questId = "ch1_first_gear",
-                title = "Bölüm 1: Kül ve Örs",
-                chapterSpeaker = "Demirci Usta",
-                storyLore = "Gökyüzü Mührü çatladığından beri Başkent Aura Kalesi'nin dışındaki ormanlar vahşi rün enerjisiyle doldu. Surların dışına çıkmadan önce Demirci Usta'nın senin ve yoldaşın için hazırladığı ilk ekipmanı teslim almalısın.",
-                objectiveDesc = "Başkent Aura Kalesi'ndeki Demirci Usta'ya git ve [E] ile konuş; başlangıç kılıcını ve tılsımını al.",
-                rewardDesc = "Başlangıç Destek Kılıcı, Yoldaş Uyum Tılsımı, +150 Altın, +100 XP.",
+                questId = "ch1_first_pulse",
+                title = "Bölüm 1: İlk Nabız",
+                chapterSpeaker = "Nine Maro",
+                storyLore = "Bir fırtına gecesi Kıyıköy'deki yıkık tapınakta üç yüz yıldır ilk kez nabız gibi atan bir yumurta buldun.",
+                objectiveDesc = "Nine Maro ile [F] konuş, yumurtanı [K] besleyip ısıt ve kuzey sahilindeki Dev Kıskaç'ı yen.",
+                rewardDesc = "Kadim Toz, +280 Altın, +220 XP ve Kıyıköy güveni.",
                 unlockedSystemKey = "blacksmith_workbench"
             });
             MandatoryQuests.Add(new QuestData
             {
                 chapter = 2,
-                questId = "ch2_first_dungeon",
-                title = "Bölüm 2: Fısıltı Mağarası",
-                chapterSpeaker = "Zindan Rehberi Lyra",
-                storyLore = "Kalenin altındaki yeraltı rün damarlarını besleyen Fısıltı Mağarası'nda Kadim Taş Golem uyandı. Golem'in öfkesi kule kristallerini karartıyor; mağaraya girip onu durdurmalısın.",
-                objectiveDesc = "Fısıltı Mağarası zindanına gir ([E]) ve Kadim Taş Golem'i yen.",
-                rewardDesc = "Kadim Golem Yumurtası, +300 Altın, +250 XP ve zindan ustalığı.",
+                questId = "ch2_whispering_roots",
+                title = "Bölüm 2: Köklerin Fısıltısı",
+                chapterSpeaker = "Nine Maro",
+                storyLore = "Yeşilorman'ın koruyucu ağaçları Çürüme yüzünden hastalandı. Mantar Mağarası'ndaki Kök Ana Bozulmuş'u durdurmalısın.",
+                objectiveDesc = "[Z] Zindan menüsünden Kıyı/Mantar Mağarası'na gir ve patronu yen.",
+                rewardDesc = "Yumurta çatlar & yoldaşına isim verirsin, +420 Altın, +380 XP.",
                 unlockedSystemKey = "dungeon_finder"
             });
             MandatoryQuests.Add(new QuestData
             {
                 chapter = 3,
-                questId = "ch3_alchemy_crafting",
-                title = "Bölüm 3: Ay Kristali Simyası",
-                chapterSpeaker = "Simyacı Elara",
-                storyLore = "Golem yenildi ancak Aura Yumurtan ile yoldaşının gerçek potansiyeline ulaşması için kıtanın doğal Ay Kristalleri gerekiyor. Simyacı Elara'nın tarifini kullanarak ilk Büyüme İksirini damıt.",
-                objectiveDesc = "Açık dünyadan 10 Ay Kristali topla ve [C] Zanaat tezgahında Büyüme İksiri üret.",
-                rewardDesc = "Simya ustalığı, +200 Altın, +200 XP.",
+                questId = "ch3_sand_and_ash",
+                title = "Bölüm 3: Kum ve Kül",
+                chapterSpeaker = "Seren",
+                storyLore = "Akkor Çölü'nün gömülü şehrinde Kadim Yoldaş Kor'un zincirlerini ararken rakip yumurta sahibi Seren'le karşılaşırsın.",
+                objectiveDesc = "[C] Meslek tezgâhında Büyüme İksiri üret ve Kor'un kaderini seç.",
+                rewardDesc = "Kabuk Cilası, +200 Altın, +200 XP.",
                 unlockedSystemKey = "alchemy_mining"
             });
             MandatoryQuests.Add(new QuestData
             {
                 chapter = 4,
-                questId = "ch4_class_awakening",
-                title = "Bölüm 4: Kader Sunağı",
-                chapterSpeaker = "Arşivci Orin",
-                storyLore = "Yumurtandaki Aura Rezonansı artık kadim sınıfları uyandıracak kadar güçlü. Başkent Meydanı'ndaki Çağrı Sunağı'na bağlanarak gerçek savaşçı kimliğini uyandır.",
-                objectiveDesc = "Başkent Meydanı'ndaki Çağrı Sunağı'nı ([G] veya [E]) aç ve ilk sınıf çağrısını yap.",
-                rewardDesc = "Sınıf pasif uyumu, +250 Elmas, +250 XP.",
+                questId = "ch4_frozen_memories",
+                title = "Bölüm 4: Buzdaki Hatıralar",
+                chapterSpeaker = "Nine Maro",
+                storyLore = "Aksivri Dağları'ndaki donmuş kütüphanede ailenin son yumurta bakıcıları olduğu ve Nine Maro'nun sırrı açığa çıkar.",
+                objectiveDesc = "Donmuş Arşivci'yi alt et ve Nine Maro hakkında kararını ver.",
+                rewardDesc = "Gizli kuluçka notları, +250 Elmas, +250 XP.",
                 unlockedSystemKey = "class_passive_tree"
             });
             MandatoryQuests.Add(new QuestData
             {
                 chapter = 5,
-                questId = "ch5_sky_seal",
-                title = "Bölüm 5: Gökyüzü Mührü",
-                chapterSpeaker = "Nöbetçi Kaptan",
-                storyLore = "Dört element düğümü yeniden hizalandı! Başkent Aura Kalesi'nin kuzeyindeki Tapınak Kulesi'nde kilitli duran Gökyüzü Mührü'nü kırarak gökleri yoldaşına aç.",
-                objectiveDesc = "Kuzeydeki Gökyüzü Mührü Tapınağı'na ulaş ve mührü kır ([E]).",
-                rewardDesc = "B+ Uçuş/Binek kilidi, 'Gökyüzü Fatihi' unvanı, +500 Altın, +300 Elmas.",
+                questId = "ch5_sunken_capital",
+                title = "Bölüm 5: Batık Başkent",
+                chapterSpeaker = "Kaptan Dera",
+                storyLore = "Medra Denizi'nin altındaki sarayda Vorun'un kızının anıları saklı. Kaptan Dera ordusunu seninle birleştirir.",
+                objectiveDesc = "Batık Saray'da Kraliyet Ahtapotu'nu yen.",
+                rewardDesc = "Yetişkin yoldaş / binek bağı, +500 Altın, +300 Elmas.",
                 unlockedSystemKey = "sky_island_flight"
             });
             MandatoryQuests.Add(new QuestData
             {
                 chapter = 6,
-                questId = "ch6_aura_legend",
-                title = "Bölüm 6: Aura Kıtasının Efsanesi",
-                chapterSpeaker = "Arşivci Orin",
-                storyLore = "Gökyüzü Mührü kırıldı, fakat Hiçlik fırtınasının son kalıntısı olan Elit Rün Golemleri kuzey sınırında hâlâ tehdit oluşturuyor. Bir Elit Rün Golemi alt ederek kıtaya barışı getir!",
-                objectiveDesc = "Açık dünyada en az 1 adet [Elit] Rün Golemi yenerek Aura Efsanesi ol.",
-                rewardDesc = "'Aura Efsanesi' (+600 CP) Mitik Unvanı, +1000 Altın, +500 Elmas.",
+                questId = "ch6_hollow_throne",
+                title = "Bölüm 6: İçi Boş Taht",
+                chapterSpeaker = "İçi Boş Kral Vorun",
+                storyLore = "Dünyanın ilk çatladığı Kabuk Çukuru'nda İçi Boş Kral Vorun ile 3 aşamalı son savaş yapılır.",
+                objectiveDesc = "Vorun'u yen ve sonunu seç: Merhamet / Adalet / Yeni Yemin.",
+                rewardDesc = "'Kabuk Efsanesi' unvanı, +1000 Altın, +500 Elmas.",
                 unlockedSystemKey = "aura_legend_endgame"
             });
         }

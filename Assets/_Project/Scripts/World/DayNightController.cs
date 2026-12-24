@@ -14,11 +14,11 @@ namespace AuraWorld.World
         [SerializeField] private float fullCycleSeconds = 240f;
         [SerializeField] private bool pauseCycle;
 
-        private static readonly Color DaySkyAmbient = new Color(0.416f, 0.643f, 0.910f);
-        private static readonly Color NightSkyAmbient = new Color(0.110f, 0.165f, 0.320f);
-        private static readonly Color DayEquator = new Color(0.725f, 0.784f, 0.863f);
-        private static readonly Color SunsetLight = new Color(1.00f, 0.68f, 0.42f);
-        private static readonly Color MoonLight = new Color(0.48f, 0.60f, 0.90f);
+        private static readonly Color DaySkyAmbient = new Color(0.32f, 0.56f, 0.84f);
+        private static readonly Color NightSkyAmbient = new Color(0.10f, 0.16f, 0.30f);
+        private static readonly Color DayEquator = new Color(0.50f, 0.62f, 0.72f);
+        private static readonly Color SunsetLight = new Color(1.00f, 0.64f, 0.36f);
+        private static readonly Color MoonLight = new Color(0.42f, 0.56f, 0.88f);
 
         private void Start()
         {
@@ -62,17 +62,17 @@ namespace AuraWorld.World
             {
                 float pitch = Mathf.Clamp(sunHeight * 52f, 20f, 62f);
                 sunLight.transform.rotation = Quaternion.Euler(pitch, -38f, 0f);
-                sunLight.intensity = Mathf.Lerp(0.45f, 1.35f, dayT);
+                sunLight.intensity = Mathf.Lerp(0.40f, 1.05f, dayT);
                 sunLight.color = Color.Lerp(Color.Lerp(MoonLight, AuraPalette.SunWarmIvory, dayT), SunsetLight, sunsetT * 0.72f);
             }
 
             RenderSettings.ambientSkyColor = Color.Lerp(NightSkyAmbient, DaySkyAmbient, dayT);
             RenderSettings.ambientEquatorColor = Color.Lerp(NightSkyAmbient * 1.1f, DayEquator, dayT);
-            RenderSettings.ambientGroundColor = AuraPalette.AmbientGroundWarm;
+            RenderSettings.ambientGroundColor = new Color(0.28f, 0.32f, 0.22f);
 
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogDensity = 0.0042f;
+            RenderSettings.fogDensity = 0.0024f;
             Color dayFog = AuraPalette.SkyDayHorizon;
             Color nightFog = AuraPalette.ObsidianNight;
             RenderSettings.fogColor = Color.Lerp(Color.Lerp(nightFog, dayFog, dayT), AuraPalette.SkySunsetHorizon, sunsetT * 0.55f);

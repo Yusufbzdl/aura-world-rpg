@@ -3,7 +3,22 @@ guid: c3e722f99d3ba0f4cbf9f26d96018d35
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PE_Gold
+    second: {fileID: 2100000, guid: 123eb4fc0b389de4fae12b295bb19872, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PE_Shell
+    second: {fileID: 2100000, guid: 3e0b377d3e81bcb4b83a6828cba2f04c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PE_Vein
+    second: {fileID: 2100000, guid: 8b4001721e5ab174fbd54a84821ab43d, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

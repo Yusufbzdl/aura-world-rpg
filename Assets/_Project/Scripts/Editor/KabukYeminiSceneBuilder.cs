@@ -44,6 +44,9 @@ namespace AuraWorld.Editor
 
             var ctrl = CreateHeroAnimatorController($"{CharDir}/Hero_Knight.fbx");
 
+            // CRITICAL: Remap ALL FBX materials to saved KabukPBR URP Lit assets BEFORE spawning scene objects!
+            KabukYeminiVisualFixer.ApplyAll();
+
             string loginPath = $"{SceneDir}/01_Login.unity";
             string charPath = $"{SceneDir}/02_CharacterCreate.unity";
             string kiyikoyPath = $"{SceneDir}/03_Kiyikoy.unity";
@@ -53,6 +56,8 @@ namespace AuraWorld.Editor
             BuildCharCreateScene(charPath, ctrl);
             BuildKiyikoyScene(kiyikoyPath, ctrl);
             UpgradeDungeonScene(dungeonPath, ctrl);
+
+            KabukYeminiVisualFixer.VerifyAndFixAllScenesOnly();
 
             EditorBuildSettings.scenes = new[]
             {

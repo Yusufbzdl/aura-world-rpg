@@ -3,7 +3,27 @@ guid: 01d8eac7fa23a6a41a2d77a27e23bd16
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hero_Pauldron
+    second: {fileID: 2100000, guid: 87b7711e0d86d5547a14586b2584a0bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VanguardBodyMat
+    second: {fileID: 2100000, guid: fe7a704a95923764db449fcfe4e0e926, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vanguard_VisorMat
+    second: {fileID: 2100000, guid: 2fc99985980341c4cb533ca6288d6466, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: barbarian_texture
+    second: {fileID: 2100000, guid: c5fb33ef102c12942892d80fc2c43646, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

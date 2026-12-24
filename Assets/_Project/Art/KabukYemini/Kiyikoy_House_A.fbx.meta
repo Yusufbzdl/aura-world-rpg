@@ -3,7 +3,47 @@ guid: 61f0761f338975941a185e92b6c5f8ec
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KK_BaseStone
+    second: {fileID: 2100000, guid: db6ba33ee4c1e56418be71e4e8c0a8aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KK_Door
+    second: {fileID: 2100000, guid: f0177b4256336b34996f6b6a9ecbc690, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KK_Flower
+    second: {fileID: 2100000, guid: 08af609771f2c654da10f74edd0807e0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KK_Leaf
+    second: {fileID: 2100000, guid: cd59a817b403d9f4a864d3d52c5e6cf3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KK_Roof
+    second: {fileID: 2100000, guid: f51913161e4bc1f459590bff3a69a652, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KK_Timber
+    second: {fileID: 2100000, guid: e3210633197ca3744818d8a0df8ea5b5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KK_WhiteStone
+    second: {fileID: 2100000, guid: 5cbdcaaa34bb88a42b8c93cb59a64b28, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: KK_WinGlow
+    second: {fileID: 2100000, guid: 7a4cdbfcf615d1141a12b65b7555aa86, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

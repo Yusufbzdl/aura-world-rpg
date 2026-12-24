@@ -3,7 +3,17 @@ guid: a0521792f3a46f447a934f7be07ed77a
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VanguardBodyMat
+    second: {fileID: 2100000, guid: 7817afd77555bca4191ecde13803b7b3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vanguard_VisorMat
+    second: {fileID: 2100000, guid: 2fc99985980341c4cb533ca6288d6466, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -842,6 +842,7 @@ namespace AuraWorld.UI
             var rle = ringGo.GetComponent<LayoutElement>(); rle.preferredWidth = 36; rle.preferredHeight = 36;
             ringGo.GetComponent<RectTransform>().sizeDelta = new Vector2(36, 36);
             _eggPulseRing = ringGo.GetComponent<Image>();
+            _eggPulseRing.sprite = MakeCircleSprite(64);
             _eggPulseRing.color = AuraPalette.AuraCyan;
             var epBtn = ringGo.AddComponent<Button>();
             epBtn.onClick.AddListener(() => ToggleModal(ModalKind.Egg));
@@ -986,6 +987,25 @@ namespace AuraWorld.UI
             sr.horizontal = false; sr.vertical = true; sr.scrollSensitivity = 28f;
 
             _modalBackdrop.SetActive(false);
+        }
+
+        private static Sprite MakeCircleSprite(int size)
+        {
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            float c = (size - 1) * 0.5f;
+            float r = size * 0.48f;
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float d = Vector2.Distance(new Vector2(x, y), new Vector2(c, c));
+                    float a = Mathf.Clamp01((r - d) * 0.4f);
+                    float ring = (d > r * 0.68f && d < r * 0.96f) ? 1.0f : 0.42f;
+                    tex.SetPixel(x, y, new Color(ring, ring, ring, a));
+                }
+            }
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f));
         }
 
         private static Color GradeColor(string g) => g switch

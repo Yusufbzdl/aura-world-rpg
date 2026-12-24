@@ -3,7 +3,37 @@ guid: 58fda0bfc0723164e977194c9612e5ea
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hero_Cape
+    second: {fileID: 2100000, guid: 5a7ec46bfb78aa4408cbfaa2977cd7e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hero_Pauldron
+    second: {fileID: 2100000, guid: 87b7711e0d86d5547a14586b2584a0bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VanguardBodyMat
+    second: {fileID: 2100000, guid: 05ba263d4feddce4796d33a27cef10be, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Vanguard_VisorMat
+    second: {fileID: 2100000, guid: 2fc99985980341c4cb533ca6288d6466, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: rogue_texture
+    second: {fileID: 2100000, guid: c5fb33ef102c12942892d80fc2c43646, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: rogue_texture.001
+    second: {fileID: 2100000, guid: c5fb33ef102c12942892d80fc2c43646, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -3,7 +3,27 @@ guid: 7e0bf4cd443c066488f2dd613104adaf
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PortalDark
+    second: {fileID: 2100000, guid: 21c96e00481014342ae78fd49529c637, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PortalGold
+    second: {fileID: 2100000, guid: 21c96e00481014342ae78fd49529c637, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PortalStone
+    second: {fileID: 2100000, guid: 21c96e00481014342ae78fd49529c637, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PortalVoid
+    second: {fileID: 2100000, guid: 21c96e00481014342ae78fd49529c637, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

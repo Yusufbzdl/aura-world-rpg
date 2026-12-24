@@ -30,8 +30,8 @@ Material:
     - _WaveHeight: 0.08
     - _WaveSpeed: 1.2
     m_Colors:
-    - _DeepColor: {r: 0.06, g: 0.25, b: 0.48, a: 0.92}
+    - _DeepColor: {r: 0.03, g: 0.28, b: 0.56, a: 0.96}
     - _FoamColor: {r: 0.92, g: 0.96999997, b: 1, a: 0.9}
-    - _ShallowColor: {r: 0.22, g: 0.85, b: 1, a: 0.72}
+    - _ShallowColor: {r: 0.1, g: 0.78, b: 0.94, a: 0.86}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

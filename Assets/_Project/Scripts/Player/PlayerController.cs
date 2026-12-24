@@ -218,7 +218,8 @@ namespace AuraWorld.Player
             _activeVisual = Instantiate(prefab, visualRoot);
             _activeVisual.name = $"Visual_{key}";
             _activeVisual.transform.localPosition = Vector3.zero;
-            _activeVisual.transform.localRotation = Quaternion.identity;
+            // Blender Soldier/Hero FBXs face local -Z; rotate 180° so character faces forward (+Z / moveDir)!
+            _activeVisual.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
 
             _animator = _activeVisual.GetComponentInChildren<Animator>();
             if (_animator != null && humanAnimatorController != null)
